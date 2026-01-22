@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения, Солнышко!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #ff66a3; /* Розовый для дня рождения */
+            --secondary: #ffcc00; /* Золотой акцент */
+            --accent: #66ffcc; /* Мятный */
+            --dark: #1a0b2e; /* Темно-фиолетовый фон */
+            --light: #ffffff;
+            --gray: #3a2a5e;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Заголовок с анимацией */
+        .hero-section {
+            text-align: center;
+            padding: 40px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vw;
+            max-width: 500px;
+            max-height: 500px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.2; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        .year {
+            font-size: clamp(4rem, 15vw, 8rem);
+            font-weight: 900;
+            color: transparent;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: gradient 8s ease infinite;
+            margin-bottom: 10px;
+            letter-spacing: -3px;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .title {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: slideUp 1s ease 0.5s forwards;
+            letter-spacing: 2px;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            opacity: 0;
+            animation: slideUp 1s ease 0.8s forwards;
+        }
+        
+        /* Коллаж с крутыми карточками */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+            padding: 20px;
+        }
+        
+        .memory-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            animation: floatCard 6s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Разные анимации для каждой карточки */
+        .memory-card:nth-child(1) { animation-delay: 0s; }
+        .memory-card:nth-child(2) { animation-delay: 0.5s; }
+        .memory-card:nth-child(3) { animation-delay: 1s; }
+        .memory-card:nth-child(4) { animation-delay: 1.5s; }
+        .memory-card:nth-child(5) { animation-delay: 2s; }
+        .memory-card:nth-child(6) { animation-delay: 2.5s; }
+        .memory-card:nth-child(7) { animation-delay: 3s; }
+        .memory-card:nth-child(8) { animation-delay: 3.5s; }
+        .memory-card:nth-child(9) { animation-delay: 4s; }
+        .memory-card:nth-child(10) { animation-delay: 4.5s; }
+        .memory-card:nth-child(11) { animation-delay: 5s; }
+        .memory-card:nth-child(12) { animation-delay: 5.5s; }
+        .memory-card:nth-child(13) { animation-delay: 6s; }
+        .memory-card:nth-child(14) { animation-delay: 6.5s; }
+        .memory-card:nth-child(15) { animation-delay: 7s; }
+        
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(0.5deg); }
+            50% { transform: translateY(-5px) rotate(-0.5deg); }
+            75% { transform: translateY(-8px) rotate(0.3deg); }
+        }
+        
+        .memory-card:hover {
+            animation: none;
+            transform: translateY(-15px) scale(1.05) !important;
+            box-shadow: 0 25px 50px rgba(255, 102, 163, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 102, 163, 0.1), transparent);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .memory-card:hover .card-bg {
+            opacity: 1;
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: all 0.6s ease;
+            filter: grayscale(0.2) contrast(1.1);
+        }
+        
+        .memory-card:hover .card-image {
+            transform: scale(1.05);
+            filter: grayscale(0) contrast(1.2);
+        }
+        
+        .card-content {
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--light);
+            margin: 0;
+        }
+        
+        .card-icon {
+            font-size: 1.2rem;
+            color: var(--primary);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .memory-card:hover .card-icon {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+        
+        .card-text {
+            color: #bbb;
+            line-height: 1.6;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        /* СЕКЦИЯ: Факты в стиле мессенджера */
+        .facts-section {
+            background: rgba(30, 20, 50, 0.9);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .facts-glow {
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 204, 0, 0.1) 0%, transparent 70%);
+            filter: blur(60px);
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .facts-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            color: var(--light);
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        /* Стили мессенджера */
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(40, 30, 65, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .chat-header {
+            background: rgba(50, 40, 80, 0.9);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .chat-info h3 {
+            font-size: 1.3rem;
+            color: var(--light);
+            margin-bottom: 5px;
+        }
+
+        .chat-info p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .chat-messages {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .message {
+            margin-bottom: 25px;
+            animation: slideInMessage 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideInMessage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-right {
+            text-align: right;
+        }
+
+        .message-content {
+            display: inline-block;
+            padding: 18px 25px;
+            border-radius: 25px;
+            max-width: 80%;
+            position: relative;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-left .message-content {
+            background: rgba(255, 102, 163, 0.15);
+            border: 1px solid rgba(255, 102, 163, 0.3);
+            color: #ffccdd;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-right .message-content {
+            background: rgba(102, 255, 204, 0.15);
+            border: 1px solid rgba(102, 255, 204, 0.3);
+            color: #ccffec;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .message-left .message-time {
+            text-align: left;
+        }
+
+        .message-right .message-time {
+            text-align: right;
+        }
+
+        .message-icon {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 1.2rem;
+            vertical-align: middle;
+        }
+
+        .message-left .message-icon {
+            color: var(--primary);
+        }
+
+        .message-right .message-icon {
+            color: var(--accent);
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            background: rgba(50, 40, 80, 0.7);
+            border-radius: 25px;
+            width: fit-content;
+            margin-top: 20px;
+            animation: pulseTyping 2s infinite;
+        }
+
+        @keyframes pulseTyping {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 5px;
+            margin-left: 10px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+        
+        /* Интерактивные элементы */
+        .interactive-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .fireworks-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(255, 102, 163, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            animation: pulseBtn 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseBtn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .fireworks-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s;
+            z-index: -1;
+        }
+        
+        .fireworks-btn:hover:before {
+            left: 100%;
+        }
+        
+        .fireworks-btn:hover {
+            animation: none;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 102, 163, 0.4);
+        }
+        
+        .fireworks-btn:active {
+            transform: translateY(-2px) scale(1.05);
+        }
+        
+        /* Секция статистики */
+        .stats-section {
+            background: rgba(25, 15, 45, 0.9);
+            border-radius: 25px;
+            padding: 50px 30px;
+            margin: 60px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-glow {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 102, 163, 0.1) 0%, transparent 70%);
+            filter: blur(60px);
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .stats-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+        }
+
+        /* Сетка статистики */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 102, 163, 0.3);
+            box-shadow: 0 20px 40px rgba(255, 102, 163, 0.2);
+        }
+
+        .stat-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 10px 0;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--light);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .stat-description {
+            color: #bbb;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        /* Динамика отношений */
+        .dynamics-section {
+            background: rgba(40, 30, 65, 0.7);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .dynamics-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--light);
+            margin-bottom: 40px;
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .dynamics-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .dynamics-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+        }
+
+        .dynamics-card.warm {
+            border-top: 5px solid var(--secondary);
+        }
+
+        .dynamics-card.tense {
+            border-top: 5px solid var(--primary);
+        }
+
+        .dynamics-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .dynamics-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .dynamics-header i {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .dynamics-header h4 {
+            font-size: 1.4rem;
+            color: var(--light);
+            margin: 0;
+        }
+
+        .warm .dynamics-header i {
+            color: var(--secondary);
+        }
+
+        .tense .dynamics-header i {
+            color: var(--primary);
+        }
+
+        .dynamics-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dynamics-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .dynamics-label {
+            display: inline-block;
+            min-width: 50px;
+            font-weight: 700;
+            color: var(--light);
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        .dynamics-text {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Вывод */
+        .conclusion {
+            background: rgba(102, 255, 204, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            border-left: 5px solid var(--accent);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .conclusion i {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .conclusion p {
+            color: #ccffec;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Цитата */
+        .quote {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .quote i.fa-quote-left {
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--light);
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Анимации для статистики */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-card {
+            animation: countUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.3s; }
+        .stat-card:nth-child(3) { animation-delay: 0.5s; }
+        .stat-card:nth-child(4) { animation-delay: 0.7s; }
+
+        .dynamics-card {
+            animation: countUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .dynamics-card:nth-child(1) { animation-delay: 0.9s; }
+        .dynamics-card:nth-child(2) { animation-delay: 1.1s; }
+
+        .conclusion {
+            animation: countUp 0.8s ease-out 1.3s forwards;
+            opacity: 0;
+        }
+
+        .quote {
+            animation: countUp 0.8s ease-out 1.5s forwards;
+            opacity: 0;
+        }
+        
+        /* Пожелания */
+        .wishes-section {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wishes-glow {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            filter: blur(60px);
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .wishes-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .wishes-title {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            color: var(--light);
+            margin-bottom: 30px;
+            font-weight: 300;
+            text-align: center;
+            opacity: 0;
+            animation: slideUp 1s ease 1.2s forwards;
+        }
+        
+        .wishes-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 25px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            opacity: 0;
+            animation: slideUp 1s ease 1.4s forwards;
+        }
+        
+        .new-year-wish {
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: transparent;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            margin-top: 40px;
+            font-weight: 900;
+            text-align: center;
+            animation: gradient 4s ease infinite, pulseText 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseText {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .signature {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-style: italic;
+            opacity: 0;
+            animation: slideUp 1s ease 1.6s forwards;
+        }
+        
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 40px 0 30px;
+            color: #888;
+            margin-top: 60px;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .made-by {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 10, 20, 0.98);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            max-width: 95%;
+            max-height: 95%;
+            background: rgba(40, 30, 60, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 102, 163, 0.3);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-img-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            overflow: auto;
+            max-height: 75vh;
+            min-height: 300px;
+        }
+        
+        .modal-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeInImg 0.5s ease-out;
+        }
+        
+        @keyframes fadeInImg {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal-info {
+            padding: 30px;
+            background: rgba(25, 15, 40, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        .modal-text {
+            line-height: 1.7;
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: rgba(255, 102, 163, 0.8);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+            animation: pulseClose 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseClose {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .modal-close:hover {
+            background: var(--primary);
+            transform: rotate(90deg) scale(1.1);
+            animation: none;
+        }
+        
+        /* Анимация загрузки */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease infinite;
+            margin-bottom: 20px;
+        }
+        
+        .loader-text {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .hero-section {
+                padding: 30px 15px 40px;
+            }
+            
+            .memories-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 10px;
+            }
+            
+            .memory-card {
+                animation: floatCardMobile 6s ease-in-out infinite;
+            }
+            
+            @keyframes floatCardMobile {
+                0%, 100% { transform: translateY(0) rotate(0deg); }
+                25% { transform: translateY(-5px) rotate(0.3deg); }
+                50% { transform: translateY(-3px) rotate(-0.3deg); }
+                75% { transform: translateY(-4px) rotate(0.2deg); }
+            }
+            
+            .memory-card:hover {
+                transform: translateY(-8px) scale(1.03) !important;
+            }
+            
+            .card-image {
+                height: 200px;
+            }
+            
+            .facts-section {
+                padding: 25px 15px;
+                margin: 30px 0;
+                border-radius: 20px;
+            }
+            
+            .chat-messages {
+                padding: 20px;
+                max-height: 400px;
+            }
+            
+            .message-content {
+                max-width: 90%;
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+            
+            .chat-header {
+                padding: 15px;
+            }
+            
+            .wishes-section {
+                padding: 30px 20px;
+                border-radius: 20px;
+                margin: 20px 10px;
+            }
+            
+            .fireworks-btn {
+                padding: 18px 35px;
+                font-size: 1.1rem;
+                width: 90%;
+                max-width: 300px;
+            }
+            
+            .modal-content {
+                max-width: 98%;
+                max-height: 98%;
+                flex-direction: column;
+            }
+            
+            .modal-img-container {
+                max-height: 60vh;
+                padding: 15px;
+                min-height: 200px;
+            }
+            
+            .modal-info {
+                padding: 20px;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .modal-text {
+                font-size: 1rem;
+            }
+
+            /* Адаптивность для статистики */
+            .stats-section {
+                padding: 30px 20px;
+                margin: 40px 0;
+                border-radius: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .stat-card {
+                padding: 25px 20px;
+            }
+            
+            .stat-value {
+                font-size: 2.5rem;
+            }
+            
+            .dynamics-section {
+                padding: 25px 20px;
+            }
+            
+            .dynamics-comparison {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .dynamics-card {
+                padding: 20px;
+            }
+            
+            .conclusion {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            .conclusion i {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .quote {
+                padding: 30px 20px;
+            }
+            
+            .quote-text {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .year {
+                font-size: 3.5rem;
+            }
+            
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .card-image {
+                height: 180px;
+            }
+            
+            .card-content {
+                padding: 20px;
+            }
+            
+            .card-title {
+                font-size: 1.2rem;
+            }
+            
+            .card-text {
+                font-size: 0.95rem;
+            }
+            
+            .message-content {
+                max-width: 95%;
+                padding: 12px 18px;
+                font-size: 0.95rem;
+            }
+            
+            .chat-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .chat-info h3 {
+                font-size: 1.1rem;
+            }
+            
+            .wishes-text {
+                font-size: 1rem;
+            }
+            
+            .new-year-wish {
+                font-size: 1.8rem;
+            }
+            
+            .modal-img-container {
+                max-height: 50vh;
+                padding: 10px;
+                min-height: 150px;
+            }
+
+            .stat-value {
+                font-size: 2.2rem;
+            }
+            
+            .stat-label {
+                font-size: 1.1rem;
+            }
+            
+            .dynamics-title {
+                font-size: 1.7rem;
+            }
+            
+            .dynamics-header h4 {
+                font-size: 1.2rem;
+            }
+            
+            .dynamics-text {
+                font-size: 0.95rem;
+            }
+            
+            .conclusion p {
+                font-size: 1rem;
+            }
+            
+            .quote-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Загрузчик -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Готовим поздравление...</div>
+    </div>
+    
+    <div class="container">
+        <!-- Герой-секция -->
+        <section class="hero-section">
+            <div class="hero-glow"></div>
+            <div class="year">21</div>
+            <h1 class="title">С ДНЁМ РОЖДЕНИЯ, СОЛНЫШКО!</h1>
+            <p class="subtitle">21 год — это только начало самого прекрасного пути. Каждая карточка — наша история, оживающая при касании.</p>
+        </section>
+        
+        <!-- Коллаж воспоминаний -->
+        <section class="memories-grid" id="memoriesGrid">
+            <!-- Карточки будут сгенерированы через JavaScript -->
+        </section>
+        
+        <!-- СЕКЦИЯ: Факты о нас в стиле мессенджера -->
+        <section class="facts-section">
+            <div class="facts-glow"></div>
+            <div class="facts-content">
+                <h2 class="section-title">Факты о нас</h2>
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-avatar">МЫ</div>
+                        <div class="chat-info">
+                            <h3>Наш личный чат</h3>
+                            <p>Только для нас двоих</p>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Сообщения будут добавлены через JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ: Статистика наших отношений -->
+        <section class="stats-section">
+            <div class="stats-glow"></div>
+            <div class="stats-content">
+                <h2 class="section-title">Цифры, которые рассказывают о нас</h2>
+                <p class="stats-subtitle">Я проанализировал наше общение и вот что обнаружил:</p>
+                
+                <div class="stats-grid">
+                    <!-- Слова -->
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comment-dots"></i>
+                        </div>
+                        <div class="stat-value">150K+</div>
+                        <div class="stat-label">слов в переписке</div>
+                        <div class="stat-description">Мы написали друг другу более 150 тысяч слов. Это как целая книга о нашей любви!</div>
+                    </div>
+                    
+                    <!-- Любовь -->
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-value">1000+</div>
+                        <div class="stat-label">признаний в любви</div>
+                        <div class="stat-description">Столько раз я говорил тебе о своей любви. И это только начало!</div>
+                    </div>
+                    
+                    <!-- Фото/видео -->
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="stat-value">4500+</div>
+                        <div class="stat-label">фото и видео</div>
+                        <div class="stat-description">Мы отправили друг другу тысячи моментов, запечатленных на фото и видео.</div>
+                    </div>
+                    
+                    <!-- Совместимость -->
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">совместимость</div>
+                        <div class="stat-description">Я — Энергия и Шило в одном месте. Ты — эмоция и искра. Мы не конкурируем, а дополняем друг друга.</div>
+                    </div>
+                </div>
+                
+                <div class="dynamics-section">
+                    <h3 class="dynamics-title">Как мы меняемся вместе</h3>
+                    
+                    <div class="dynamics-comparison">
+                        <!-- Теплые моменты -->
+                        <div class="dynamics-card warm">
+                            <div class="dynamics-header">
+                                <i class="fas fa-sun"></i>
+                                <h4>Когда между нами тепло</h4>
+                            </div>
+                            <div class="dynamics-content">
+                                <div class="dynamics-item">
+                                    <span class="dynamics-label">Я:</span>
+                                    <span class="dynamics-text">Говорю "Солнышко", "Танюша" в два раза чаще, чаще использую "мы" вместо "я"</span>
+                                </div>
+                                <div class="dynamics-item">
+                                    <span class="dynamics-label">Ты:</span>
+                                    <span class="dynamics-text">Сообщения нежные, мягкие, больше флирта</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Напряженные моменты -->
+                        <div class="dynamics-card tense">
+                            <div class="dynamics-header">
+                                <i class="fas fa-cloud"></i>
+                                <h4>Когда появляется напряжение</h4>
+                            </div>
+                            <div class="dynamics-content">
+                                <div class="dynamics-item">
+                                    <span class="dynamics-label">Я:</span>
+                                    <span class="dynamics-text">Выясняю причину, становлюсь импульсивнее</span>
+                                </div>
+                                <div class="dynamics-item">
+                                    <span class="dynamics-label">Ты:</span>
+                                    <span class="dynamics-text">Эмоция ищет выход — появляется больше "не хочу", отворачиваешься, резких реакций</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="conclusion">
+                        <i class="fas fa-lightbulb"></i>
+                        <p><strong>Самое важное:</strong> Когда становится напряжённо — я пытаюсь сблизиться, а ты идешь в эмоцию. Но на самом деле мы просто по-разному реагируем на одно и то же напряжение. И в этом наша сила — мы балансируем друг друга.</p>
+                    </div>
+                    
+                    <div class="quote">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="quote-text">Ты приносишь в мою жизнь эмоцию, живость, а я — Движение и Радость. Мы создаем идеальный баланс.</p>
+                        <div class="quote-author">— из моего анализа</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Интерактивная секция -->
+        <section class="interactive-section">
+            <button class="fireworks-btn" id="fireworksBtn">
+                <i class="fas fa-birthday-cake"></i> ЗАПУСТИТЬ ПРАЗДНИК
+            </button>
+        </section>
+        
+        <!-- Пожелания -->
+        <section class="wishes-section">
+            <div class="wishes-glow"></div>
+            <div class="wishes-content">
+                <h2 class="wishes-title">С ДНЁМ РОЖДЕНИЯ, СОЛНЫШКО!</h2>
+                <div class="wishes-text">
+                    21 год — это не просто цифра, это начало новой главы твоей жизни. Главы, где ты будешь раскрывать свои таланты, 
+                    находить свое призвание и становиться той, кем мечтаешь быть.
+                </div>
+                <div class="wishes-text">
+                    Я очень сильно тебя люблю, и хочу чтобы мы построили семью в скором времени.
+                    Желаю тебе найти себе любимое занятие и интересную работу. 
+                    Хочу чтобы ты с отличием закончила универ и начала пробовать себя в разных местах.
+                </div>
+                <div class="new-year-wish">Я ЛЮБЛЮ ТЕБЯ!</div>
+                <div class="signature">Твой любимый ❤️</div>
+            </div>
+        </section>
+        
+        <!-- Футер -->
+        <footer>
+            <div class="made-by">madebyyarikhyarik ❤️</div>
+            <p>С любовью для самой лучшей девушки на свете</p>
+        </footer>
+    </div>
+    
+    <!-- Модальное окно -->
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div class="modal-img-container">
+                <img class="modal-img" id="modalImg" src="" alt="Увеличенное фото">
+            </div>
+            <div class="modal-info">
+                <h2 class="modal-title" id="modalTitle">Заголовок</h2>
+                <div class="modal-text" id="modalText">Описание момента</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Скрипты -->
+    <script>
+        // Данные для карточек
+        const memories = [
+            {
+                id: 1,
+                title: "Целовушки",
+                image: "images/1.jpg",
+                description: "Зеркало постоянно наблюдало поцелуи и как я тебя несу на кухню на руках. Повезло или не повезло, вот в чем вопрос."
+            },
+            {
+                id: 2,
+                title: "Перепил(и)",
+                image: "images/2.jpg", 
+                description: "Ты зачем-то накидалась джином, который был водкой, и была в трихуе, как и я)."
+            },
+            {
+                id: 3,
+                title: "Сразу видно, кто в семье мужчины",
+                image: "images/3.jpg",
+                description: ""
+            },
+            {
+                id: 4,
+                title: "Мне идёт моя обросшесть",
+                image: "images/4.jpg",
+                description: "На этой фотке, мне идёт моя обросшилопйгсть."
+            },
+            {
+                id: 5,
+                title: "Любовь к волосам",
+                image: "images/5.jpg",
+                description: "Ещё я люблю есть волосы, поэтому жду пока мои отрастут, а ты не даёшь мне, и заставляешь стричься)."
+            },
+            {
+                id: 6,
+                title: "Лучшая фотосессия в лесу",
+                image: "images/6.jpg",
+                description: ""
+            },
+            {
+                id: 7,
+                title: "Маски — это не моё",
+                image: "images/7.jpg",
+                description: "Я абсолютно не люблю делать никакие маски, вообще это фее, по мне же видно, да?"
+            },
+            {
+                id: 8,
+                title: "Знакомство с родственниками",
+                image: "images/8.jpg",
+                description: "Познакомился со всеми твоими родственниками, даже ближе, чем хотелось бы, с одной женщиной."
+            },
+            {
+                id: 9,
+                title: "Я не волосатый",
+                image: "images/9.jpg",
+                description: "Я не волосатый, совсем нет."
+            },
+            {
+                id: 10,
+                title: "Языковая война",
+                image: "images/10.jpg",
+                description: "Языковая война тут только зарождалась."
+            },
+            {
+                id: 11,
+                title: "Крутые горы",
+                image: "images/11.jpg",
+                description: "Мы поднялись на эти 'крутые' горы, самый лучший вид, который мы видели)."
+            },
+            {
+                id: 12,
+                title: "Суслики",
+                image: "images/12.jpg",
+                description: "А на этой фотке ты не заметила ни одного суслика, а я заметил, ХА-ХА-ХА."
+            },
+            {
+                id: 13,
+                title: "Счастливые моменты",
+                image: "images/13.jpg",
+                description: "Ты посмотри на то, какие мы счастливые)."
+            },
+            {
+                id: 14,
+                title: "Люблю тебя",
+                image: "images/14.jpg",
+                description: "Ну и в целом есть люблю тебя."
+            },
+            {
+                id: 15,
+                title: "Милейшая фоточка",
+                image: "images/15.jpg",
+                description: "Ещё одна милейшая фоточка)."
+            }
+        ];
+
+        // Факты из вашего документа (без цифр)
+        const facts = [
+            "Мы с тобой часто обсуждаем будущее, даже свадьбу.",
+            "Ты думала, что выпросила у меня предложение, но я просто хотел сделать это красиво.",
+            "Иногда ты называешь меня 'Зай', и мне это очень нравится.",
+            "Я обещал сделать тебе настоящее предложение, и это не шутка.",
+            "Ты отлично разбираешься в продуктах и умеешь экономить.",
+            "Я научился слушать твои длинные голосовые о косметике.",
+            "Ты работаешь в магазине и иногда устаешь от глупых покупателей.",
+            "Я всегда готов заехать за тобой, даже если у тебя нет настроения.",
+            "Ты любишь снимать TikTok и просила меня стать оператором.",
+            "Я переживал, когда ты долго не отвечала на сообщения.",
+            "Ты шутила, что отрежешь мне письку, если я буду курить.",
+            "Ты серьезно относишься к бюджету и советуешь сохранять чеки.",
+            "Я ценю, что ты такая практичная и ответственная.",
+            "Мы с тобой можем болтать ни о чем целый вечер, и это не скучно.",
+            "Иногда мы используем в переписке спойлеры для личного.",
+            "Я быстро соглашался с тобой, чтобы не спорить по пустякам.",
+            "Ты говорила, что ненавидишь Новый Год из-за работы, и мне стало тебя жаль.",
+            "Я пытался тебя всегда подбодрить, когда ты устала.",
+            "Я ценю твое чувство юмора, даже когда оно немного сложное.",
+            "Мы с тобой можем быть очень прямыми и честными друг с другом.",
+            "Ты учишь меня разбираться в женских штучках.",
+            "Я стараюсь запоминать, что ты любишь, чтобы в дальнейшем покупать тебе эти вещи.",
+            "Наши разговоры могут начинаться с быта, а заканчиваться мечтами.",
+            "Ты просила не томить тебя и сразу отвечать на сообщения.",
+            "Я всегда стараюсь писать тебе, как только освобождаюсь.",
+            "Мы с тобой — команда, особенно когда что-то планируем.",
+            "Я готов поддерживать тебя во всем, даже в твоих дорогих кремах.",
+            "Мы с тобой можем посмеяться над одной и той же глупостью.",
+            "Ты не боишься показаться смешной или нелепой со мной.",
+            "Я тоже не боюсь выглядеть глупо в твоих глазах.",
+            "Наше общение — это не только слова, но и голосовые, видео, стикеры.",
+            "Ты часто первая пишешь мне утром.",
+            "Я просыпаюсь и сразу проверяю, не написала ли ты.",
+            "Ты доверяешь мне свои переживания, даже мелкие.",
+            "Я доверяю тебе свои мысли, даже глупые.",
+            "Ты умеешь мягко указать мне на мои ошибки.",
+            "Я стараюсь прислушиваться к твоим советам.",
+            "Мы с тобой создали свой маленький мир в переписке.",
+            "У нас есть свои шутки и понятные только нам фразы.",
+            "Ты проявляешь заботу, даже когда ругаешь меня за курение.",
+            "Ты делилась со мной видео других пар, которые тебя вдохновляют.",
+            "Мне приятно, что ты думаешь о нас, глядя на других.",
+            "Ты спрашивала, все ли у меня хорошо, если я пропадал.",
+            "Я тоже беспокоюсь о тебе, особенно когда ты на работе.",
+            "Мы с тобой — опора друг для друга.",
+            "Ты умеешь разрядить обстановку смешной фразой.",
+            "Я умею поддержать твою инициативу, даже если это съемки для TikTok.",
+            "Ты не заставляешь меня смотреть все твои видео, но я смотрю.",
+            "Я не заставляю тебя интересоваться моими техническими штуками, но ты слушаешь.",
+            "Ты заставляла купить мне плавки, и это было мило.",
+            "Я согласился, потому что мне нравится, когда ты выбираешь для меня вещи.",
+            "Мы можем говорить на любые темы, даже самые неудобные.",
+            "Я часто признаюсь в глупых поступках.",
+            "Мы принимаем друг друга такими.",
+            "Планирование с тобой будущего не пугает, а радует.",
+            "Ты учишь меня быть внимательнее к деталям.",
+            "Я учу тебя иногда отпускать контроль.",
+            "Даже когда ты злишься и пишешь 'Не беси меня', я знаю, что это быстро пройдет.",
+            "Даже когда я веду себя как ребенок, ты терпеливо меня выслушиваешь.",
+            "Мы прощаем друг другу мелкие недостатки.",
+            "Мои 'Хорошо, солнце' — это моя ласка для тебя.",
+            "Каждое сообщение, даже про тарталетки, — это кирпичик.",
+            "Мы еще только в начале нашего пути.",
+            "Но у нас уже есть общие ритуалы, планы и шутки.",
+            "Это самое ценное."
+        ];
+
+        // Создание карточек воспоминаний
+        function createMemoryCards() {
+            const grid = document.getElementById('memoriesGrid');
+            grid.innerHTML = '';
+            
+            memories.forEach((memory, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.setAttribute('data-id', memory.id);
+                
+                // Используем изображения с Unsplash как заглушки
+                const fallbackImages = [
+                    'https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1529254479751-fbacb4c7a587?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'
+                ];
+                
+                card.innerHTML = `
+                    <div class="card-bg"></div>
+                    <img src="${memory.image}" class="card-image" alt="${memory.title}" 
+                         onerror="this.src='${fallbackImages[index % fallbackImages.length]}'">
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3 class="card-title">${memory.title}</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-expand-alt"></i>
+                            </div>
+                        </div>
+                        <p class="card-text">${memory.description.substring(0, 120)}${memory.description.length > 120 ? '...' : ''}</p>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+                
+                // Обработчик клика
+                card.addEventListener('click', () => openModal(memory));
+                
+                // Добавляем небольшую задержку для появления
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                }, 100 + index * 50);
+            });
+        }
+
+        // Создание чата с фактами
+        function createChatMessages() {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+            
+            // Случайный выбор фактов (берем 15 случайных из всего списка)
+            const selectedFacts = [...facts]
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 15);
+            
+            let delay = 0;
+            
+            selectedFacts.forEach((fact, index) => {
+                const message = document.createElement('div');
+                
+                // Чередуем стороны сообщений
+                const isRight = index % 2 === 0;
+                message.className = `message ${isRight ? 'message-right' : 'message-left'}`;
+                
+                // Выбираем иконку в зависимости от содержания сообщения
+                let icon = 'fa-heart';
+                if (fact.includes('шутила') || fact.includes('юмора') || fact.includes('смешную')) icon = 'fa-laugh';
+                if (fact.includes('будущее') || fact.includes('планируем') || fact.includes('свадьбу')) icon = 'fa-gem';
+                if (fact.includes('TikTok') || fact.includes('видео')) icon = 'fa-video';
+                if (fact.includes('сообщения') || fact.includes('переписке')) icon = 'fa-comment';
+                if (fact.includes('курить') || fact.includes('ругаешь')) icon = 'fa-smoking-ban';
+                if (fact.includes('работа') || fact.includes('магазине')) icon = 'fa-briefcase';
+                if (fact.includes('деньги') || fact.includes('бюджет') || fact.includes('экономить')) icon = 'fa-money-bill-wave';
+                if (fact.includes('заботишься') || fact.includes('проявляешь')) icon = 'fa-hands-helping';
+                if (fact.includes('косметике') || fact.includes('кремах')) icon = 'fa-paint-brush';
+                if (fact.includes('Зай') || fact.includes('солнце')) icon = 'fa-sun';
+                
+                const time = getRandomTime();
+                
+                message.innerHTML = `
+                    <div class="message-content">
+                        <i class="fas ${icon} message-icon"></i>
+                        ${fact}
+                        <span class="message-time">${time}</span>
+                    </div>
+                `;
+                
+                chatMessages.appendChild(message);
+                
+                // Анимация появления с задержкой
+                setTimeout(() => {
+                    message.style.animationDelay = `${delay}s`;
+                    message.style.opacity = '1';
+                }, 100);
+                
+                delay += 0.1;
+            });
+            
+            // Добавляем индикатор печатания в конце
+            setTimeout(() => {
+                const typingIndicator = document.createElement('div');
+                typingIndicator.className = 'typing-indicator';
+                typingIndicator.innerHTML = `
+                    <i class="fas fa-keyboard"></i>
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                `;
+                chatMessages.appendChild(typingIndicator);
+                
+                // Прокручиваем вниз
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, delay * 1000 + 500);
+        }
+
+        // Генерация случайного времени для сообщений
+        function getRandomTime() {
+            const hours = Math.floor(Math.random() * 12) + 1;
+            const minutes = Math.floor(Math.random() * 60);
+            const ampm = Math.random() > 0.5 ? 'PM' : 'AM';
+            return `${hours}:${minutes.toString().padStart(2, '0')} ${ampm}`;
+        }
+
+        // Открытие модального окна
+        function openModal(memory) {
+            const modal = document.getElementById('photoModal');
+            const modalImg = document.getElementById('modalImg');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalText = document.getElementById('modalText');
+            
+            // Показываем лоадер для изображения
+            modalImg.src = '';
+            modalImg.style.opacity = '0';
+            
+            // Загружаем изображение
+            const img = new Image();
+            img.onload = function() {
+                modalImg.src = memory.image;
+                modalImg.style.opacity = '1';
+                modalImg.style.width = 'auto';
+                modalImg.style.height = 'auto';
+                modalImg.style.maxWidth = '100%';
+                modalImg.style.maxHeight = '100%';
+            };
+            img.onerror = function() {
+                // Если фото не загружается, используем заглушку
+                const fallbackImages = [
+                    'https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1529254479751-fbacb4c7a587?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80'
+                ];
+                modalImg.src = fallbackImages[Math.floor(Math.random() * fallbackImages.length)];
+                modalImg.style.opacity = '1';
+            };
+            img.src = memory.image;
+            
+            modalTitle.textContent = memory.title;
+            modalText.textContent = memory.description;
+            
+            modal.classList.add('active');
+            
+            // Предотвращаем прокрутку фона
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Закрытие модального окна
+        function closeModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Фейерверк эффект
+        function createFireworks() {
+            const colors = ['#ff66a3', '#ffcc00', '#66ffcc', '#ff9966', '#cc66ff'];
+            
+            // Создаем несколько взрывов
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * 90 + 5;
+                    const y = Math.random() * 80 + 10;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // Центральная точка
+                    const center = document.createElement('div');
+                    center.style.cssText = `
+                        position: fixed;
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 50%;
+                        background: ${color};
+                        left: ${x}%;
+                        top: ${y}%;
+                        z-index: 100;
+                        pointer-events: none;
+                        box-shadow: 0 0 30px 10px ${color};
+                        animation: fireworkCenter 1s ease-out forwards;
+                    `;
+                    
+                    // Анимация для центральной точки
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes fireworkCenter {
+                            0% { transform: scale(0); opacity: 1; }
+                            70% { opacity: 1; }
+                            100% { transform: scale(1.5); opacity: 0; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    document.body.appendChild(center);
+                    
+                    // Частицы
+                    for (let j = 0; j < 18; j++) {
+                        const particle = document.createElement('div');
+                        particle.style.cssText = `
+                            position: fixed;
+                            width: 6px;
+                            height: 6px;
+                            border-radius: 50%;
+                            background: ${color};
+                            left: ${x}%;
+                            top: ${y}%;
+                            z-index: 100;
+                            pointer-events: none;
+                            box-shadow: 0 0 15px 5px ${color};
+                        `;
+                        
+                        document.body.appendChild(particle);
+                        
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = Math.random() * 3 + 2;
+                        const vx = Math.cos(angle) * speed;
+                        const vy = Math.sin(angle) * speed;
+                        
+                        let posX = x;
+                        let posY = y;
+                        let opacity = 1;
+                        
+                        const animate = () => {
+                            posX += vx;
+                            posY += vy;
+                            opacity -= 0.02;
+                            
+                            particle.style.left = `${posX}%`;
+                            particle.style.top = `${posY}%`;
+                            particle.style.opacity = opacity;
+                            
+                            if (opacity > 0) {
+                                requestAnimationFrame(animate);
+                            } else {
+                                particle.remove();
+                            }
+                        };
+                        
+                        requestAnimationFrame(animate);
+                    }
+                    
+                    // Удаление центра
+                    setTimeout(() => center.remove(), 1000);
+                    
+                }, i * 250);
+            }
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            // Быстро скрываем загрузчик
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                
+                // Инициализация
+                createMemoryCards();
+                createChatMessages();
+                
+                // Обработчики событий
+                document.getElementById('fireworksBtn').addEventListener('click', createFireworks);
+                document.getElementById('modalClose').addEventListener('click', closeModal);
+                
+                // Закрытие модального окна по клику на фон
+                document.getElementById('photoModal').addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('photoModal')) {
+                        closeModal();
+                    }
+                });
+                
+                // Закрытие модального окна по ESC
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeModal();
+                    }
+                });
+            }, 800);
+        });
+
+        // Анимация при скролле для дополнительного эффекта
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.memory-card');
+            const windowHeight = window.innerHeight;
+            
+            cards.forEach((card, index) => {
+                const cardTop = card.getBoundingClientRect().top;
+                
+                if (cardTop < windowHeight - 100) {
+                    // Уже видимые карточки немного оживляем
+                    card.style.animationDelay = `${index * 0.1}s`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
